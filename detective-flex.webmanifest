@@ -1,10 +1,10 @@
 {
   "id": "/detective-flex-app.html",
-  "name": "Detective Flex \u2014 Big Ole Rig",
+  "name": "Detective Flex — Big Ole Rig",
   "short_name": "Detective Flex",
-  "description": "Search four SBFENT locations in Detective Flex\u2019s walkable 3D lizard hunt.",
+  "description": "Search four SBFENT locations in Detective Flex’s walkable 3D lizard hunt.",
   "start_url": "/detective-flex-app.html",
-  "scope": "/",
+  "scope": "/detective-flex-app.html",
   "display": "standalone",
   "background_color": "#080f0c",
   "theme_color": "#080f0c",
