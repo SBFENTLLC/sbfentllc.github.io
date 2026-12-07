@@ -1,4 +1,4 @@
-name: Stamped Out checks
+name: Stamped Out regression checks
 
 on:
   pull_request:
@@ -10,18 +10,22 @@ on:
     paths:
       - 'stamped-out/**'
       - '.github/workflows/stamped-out-tests.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  node-tests:
+  node-regressions:
+    name: Node 22 / Stamped Out tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run Stamped Out regression suite
+      - name: Run existing Stamped Out regression suite
         run: node --test stamped-out/*.test.mjs

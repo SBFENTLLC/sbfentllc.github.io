@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "SBFENT — Stamped by Flex Entertainment",
+  "short_name": "SBFENT",
+  "description": "Music, puppet stories, and the entrance to SBFENT Arcade.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080a08",
+  "theme_color": "#080a08",
+  "icons": [
+    {
+      "src": "/sbfent-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
