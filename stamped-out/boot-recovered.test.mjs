@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-// Validate the boot entry actually referenced by index.html (v37), not the
+// Validate the boot entry actually referenced by index.html (v38), not the
 // older boot-v36.mjs still covered by boot-upgrade.test.mjs.
 const original=fs.readFileSync(new URL('./boot-recovered.mjs',import.meta.url),'utf8');
 const gameImport="import('./game.js?release=20261030-recovered')";
@@ -13,7 +13,7 @@ const source=original.replace(gameImport,'(globalThis.bootLoaded=true,Promise.re
 async function boot(previousVersion,{offline=false}={}){
  const events=[];
  const prior=previousVersion===null?null:{postMessage(message,[port]){port.deliver({version:previousVersion});}};
- const active={state:'activated',postMessage(message,[port]){port.deliver({version:37});}};
+ const active={state:'activated',postMessage(message,[port]){port.deliver({version:38});}};
  const serviceWorker={
   controller:prior,
   async register(path,options){
@@ -50,16 +50,16 @@ async function boot(previousVersion,{offline=false}={}){
  return {events,loaded:context.bootLoaded,stylesheet,retry,status:status.textContent};
 }
 
-test('returning v36 player activates v37 before loading the current game',async()=>{
- const result=await boot(36);
+test('returning v37 player activates v38 before loading the current game',async()=>{
+ const result=await boot(37);
  assert.equal(result.loaded,true);
  assert.equal(result.retry,false);
  assert.deepEqual(result.events,['register','update','style']);
  assert(result.stylesheet.includes('release=20261030-recovered'));
 });
 
-test('already-current v37 player can launch offline with cached game modules',async()=>{
- const result=await boot(37,{offline:true});
+test('already-current v38 player can launch offline with cached game modules',async()=>{
+ const result=await boot(38,{offline:true});
  assert.equal(result.loaded,true);
  assert.equal(result.retry,false);
  assert.deepEqual(result.events,['register','style']);
@@ -73,7 +73,7 @@ test('first visit starts from the current modules after registration',async()=>{
 });
 
 test('outdated cached worker does not silently boot when offline update fails',async()=>{
- const result=await boot(36,{offline:true});
+ const result=await boot(37,{offline:true});
  assert.equal(result.loaded,undefined);
  assert.equal(result.retry,true);
  assert(result.status.includes('update could not finish'));

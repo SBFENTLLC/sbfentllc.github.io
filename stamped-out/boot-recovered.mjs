@@ -9,7 +9,7 @@ const version=worker=>new Promise(resolve=>{
 async function prepare(){
  if(!('serviceWorker' in navigator))return;
  const prior=navigator.serviceWorker.controller;
- if(prior&&await version(prior)===37){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});return;}
+ if(prior&&await version(prior)===38){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});return;}
  const registration=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
  if(!prior)return; // First visit loads current modules directly from the network.
  await registration.update();
@@ -19,7 +19,7 @@ async function prepare(){
   const changed=()=>{if(worker.state==='activated'){clearTimeout(timer);resolve();}else if(worker.state==='redundant'){clearTimeout(timer);reject(Error('Update could not install.'));}};
   worker.addEventListener('statechange',changed);changed();
  });
- if(await version(navigator.serviceWorker.controller)!==37)throw Error('The update is not ready yet.');
+ if(await version(navigator.serviceWorker.controller)!==38)throw Error('The update is not ready yet.');
 }
 async function refreshStyle(){await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(link=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Style update timed out.')),15000);link.onload=()=>{clearTimeout(timer);resolve();};link.onerror=()=>{clearTimeout(timer);reject(Error('Style update failed.'));};const url=new URL(link.href,location.href);url.searchParams.set('release','20261030-recovered');link.href=url.href;})));}
 prepare().then(refreshStyle).then(()=>import('./game.js?release=20261030-recovered')).catch(()=>{
